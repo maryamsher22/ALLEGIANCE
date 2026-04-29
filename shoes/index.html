@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Allegiance Footwear</title>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --bg: #0a0a0f;
+      --card: rgba(255,255,255,0.06);
+      --accent: #ff3c78;
+      --accent2: #00e5ff;
+      --text: #ffffff;
+      --muted: #b8b8c5;
+      --glass: rgba(255,255,255,0.08);
+      --border: rgba(255,255,255,0.12);
+    }
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: radial-gradient(circle at top right, #1a1035, var(--bg) 55%);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+    body::-webkit-scrollbar { width: 10px; }
+    body::-webkit-scrollbar-thumb {
+      background: linear-gradient(var(--accent), var(--accent2));
+      border-radius: 20px;
+    }
+    .bg-orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(120px);
+      opacity: 0.18;
+      z-index: -1;
+      animation: float 10s infinite ease-in-out;
+    }
+    .orb1 { width: 300px; height: 300px; background: var(--accent); top: 10%; left: -5%; }
+    .orb2 { width: 350px; height: 350px; background: var(--accent2); bottom: 10%; right: -8%; }
+    @keyframes float {
+      0%,100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-40px) scale(1.08); }
+    }
+    header {
+      position: fixed;
+      width: 100%;
+      top: 0;
+      padding: 20px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(10,10,15,0.55);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+      z-index: 1000;
+    }
+    .logo {
+      font-size: 2rem;
+      font-weight: 900;
+      letter-spacing: 4px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    nav a {
+      color: var(--text);
+      text-decoration: none;
+      margin-left: 30px;
+      font-weight: 500;
+      position: relative;
+      transition: 0.3s;
+    }
+    nav a::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: -6px;
+      left: 0;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      transition: 0.3s;
+    }
+    nav a:hover::after { width: 100%; }
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      align-items: center;
+      padding: 120px 7% 60px;
+      gap: 40px;
+    }
+    .hero-text h1 {
+      font-size: clamp(3rem, 8vw, 7rem);
+      line-height: 0.95;
+      margin-bottom: 25px;
+      text-transform: uppercase;
+    }
+    .gradient-text {
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-text p {
+      color: var(--muted);
+      font-size: 1.1rem;
+      max-width: 600px;
+      line-height: 1.8;
+      margin-bottom: 35px;
+    }
+    .btn-group { display: flex; gap: 18px; flex-wrap: wrap; }
+    .btn {
+      padding: 16px 34px;
+      border: none;
+      border-radius: 50px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.35s;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .primary {
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      color: white;
+      box-shadow: 0 10px 30px rgba(255,60,120,0.35);
+    }
+    .secondary {
+      background: var(--glass);
+      color: white;
+      border: 1px solid var(--border);
+    }
+    .btn:hover {
+      transform: translateY(-5px) scale(1.03);
+    }
+    .hero-visual {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .main-shoe {
+      width: 100%;
+      max-width: 650px;
+      filter: drop-shadow(0 25px 40px rgba(0,0,0,0.55));
+      animation: heroFloat 4s ease-in-out infinite;
+    }
+    @keyframes heroFloat {
+      0%,100% { transform: translateY(0) rotate(-2deg); }
+      50% { transform: translateY(-25px) rotate(2deg); }
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 20px;
+      padding: 30px 7% 80px;
+    }
+    .stat-card {
+      background: var(--card);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--border);
+      padding: 30px;
+      border-radius: 24px;
+      text-align: center;
+      transition: 0.4s;
+    }
+    .stat-card:hover {
+      transform: translateY(-10px);
+      border-color: rgba(255,255,255,0.25);
+    }
+    .stat-card h2 { font-size: 2.2rem; margin-bottom: 8px; }
+    .collection {
+      padding: 100px 7%;
+    }
+    .section-title {
+      font-size: clamp(2rem,5vw,4rem);
+      margin-bottom: 20px;
+      text-align: center;
+    }
+    .section-sub {
+      text-align: center;
+      color: var(--muted);
+      max-width: 700px;
+      margin: 0 auto 60px;
+      line-height: 1.8;
+    }
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(280px,1fr));
+      gap: 30px;
+    }
+    .product-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 25px;
+      overflow: hidden;
+      position: relative;
+      transition: 0.45s;
+      backdrop-filter: blur(20px);
+    }
+    .product-card:hover {
+      transform: translateY(-12px);
+      box-shadow: 0 25px 40px rgba(0,0,0,0.35);
+    }
+    .product-card img {
+      width: 100%;
+      height: 220px;
+      object-fit: contain;
+      transition: 0.4s;
+    }
+    .product-card:hover img {
+      transform: scale(1.08) rotate(-3deg);
+    }
+    .product-card h3 { margin: 20px 0 10px; font-size: 1.3rem; }
+    .product-card p { color: var(--muted); font-size: 0.95rem; }
+    .price-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 20px;
+    }
+    .price { font-size: 1.4rem; font-weight: 700; }
+    .mini-btn {
+      padding: 10px 18px;
+      border-radius: 30px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      border: none;
+      color: white;
+      cursor: pointer;
+    }
+    .about {
+      padding: 100px 7%;
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(320px,1fr));
+      gap: 50px;
+      align-items: center;
+    }
+    .about-box {
+      background: var(--card);
+      padding: 40px;
+      border-radius: 30px;
+      border: 1px solid var(--border);
+    }
+    .features li {
+      list-style: none;
+      margin: 18px 0;
+      color: var(--muted);
+    }
+    .features li::before {
+      content: '✦';
+      color: var(--accent2);
+      margin-right: 12px;
+    }
+    footer {
+      padding: 50px 7%;
+      text-align: center;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      margin-top: 60px;
+    }
+    @media(max-width: 980px) {
+      .hero { grid-template-columns: 1fr; text-align: center; }
+      .hero-text p { margin: 0 auto 35px; }
+      .btn-group { justify-content: center; }
+      nav { display: none; }
+      .stats { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-orb orb1"></div>
+  <div class="bg-orb orb2"></div>
+
+  <header>
+    <div class="logo">ALLEGIANCE</div>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#collection">Collection</a>
+      <a href="#about">Innovation</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <section class="hero" id="home">
+    <div class="hero-text">
+      <h1>Wear The <span class="gradient-text">Future</span></h1>
+      <p>Allegiance Footwear blends elite performance, premium craftsmanship, and bold social-media-defining aesthetics. Designed to dominate trends, engineered for comfort.</p>
+      <div class="btn-group">
+        <a href="#collection" class="btn primary">Shop Collection</a>
+        <a href="#about" class="btn secondary">Explore Brand</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA3MDAgNDAwIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iaGcxIiB4MT0iMCUiIHkxPSIwJSIgeDI9IjEwMCUiIHkyPSIxMDAlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3R5bGU9InN0b3AtY29sb3I6I2ZmM2M3OCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0eWxlPSJzdG9wLWNvbG9yOiMwMGU1ZmYiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImhnMiIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdHlsZT0ic3RvcC1jb2xvcjojMWExMDM1Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3R5bGU9InN0b3AtY29sb3I6IzBhMGExYSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxyYWRpYWxHcmFkaWVudCBpZD0iaGJnIiBjeD0iNjAlIiBjeT0iNTAlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3R5bGU9InN0b3AtY29sb3I6I2ZmM2M3ODE4Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3R5bGU9InN0b3AtY29sb3I6dHJhbnNwYXJlbnQiLz4KICAgIDwvcmFkaWFsR3JhZGllbnQ+CiAgICA8ZmlsdGVyIGlkPSJoZ2xvdyI+CiAgICAgIDxmZUdhdXNzaWFuQmx1ciBzdGREZXZpYXRpb249IjYiIHJlc3VsdD0iYmx1ciIvPgogICAgICA8ZmVNZXJnZT48ZmVNZXJnZU5vZGUgaW49ImJsdXIiLz48ZmVNZXJnZU5vZGUgaW49IlNvdXJjZUdyYXBoaWMiLz48L2ZlTWVyZ2U+CiAgICA8L2ZpbHRlcj4KICA8L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjcwMCIgaGVpZ2h0PSI0MDAiIGZpbGw9InVybCgjaGcyKSIgcng9IjAiLz4KICA8Y2lyY2xlIGN4PSI0MjAiIGN5PSIyMDAiIHI9IjI1MCIgZmlsbD0idXJsKCNoYmcpIi8+CiAgPGVsbGlwc2UgY3g9IjM1MCIgY3k9IjM3MCIgcng9IjIxMCIgcnk9IjE4IiBmaWxsPSJyZ2JhKDAsMCwwLDAuNSkiLz4KICA8cGF0aCBkPSJNMTAwIDMzMCBRMTMwIDM1NSAyNTUgMzYwIEw1MzAgMzU1IFE1ODUgMzUwIDYwNSAzMzAgTDU5NSAzMTAgUTUwNSAzMjAgMjU1IDMxOCBMMTEyIDMxNSBaIiBmaWxsPSIjMGQwZDBkIi8+CiAgPHBhdGggZD0iTTEwNSAzMTUgUTIwNSAzMjIgMjU1IDMyMCBMNTk1IDMxMiBMNTkwIDMwNSBMMTEwIDMwMiBRMTAwIDMwNiAxMDUgMzE1WiIgZmlsbD0iIzFhMWExYSIvPgogIDxwYXRoIGQ9Ik0xMDggMzA0IEw1ODggMzAxIEw1ODQgMjk0IEwxMTIgMjk3WiIgZmlsbD0idXJsKCNoZzEpIiBvcGFjaXR5PSIwLjkiLz4KICA8cGF0aCBkPSJNMTMwIDMwMiBRMTQwIDIyMiAyMDAgMTkyIFEyNjAgMTY2IDM1NSAxNjIgUTQ0NSAxNjAgNTA1IDE3NyBRNTU1IDE5NCA1NzIgMjMyIEw1ODIgMzAyWiIgZmlsbD0iIzFhMWEyZSIvPgogIDxwYXRoIGQ9Ik0xNDggMjk3IFExNTUgMjQyIDIwMCAyMTYgUTI2MCAxOTIgMzU1IDE5MCBMMzU1IDI1MiBRMjcyIDI1NCAyMTIgMjcwWiIgZmlsbD0iIzI1MjU0OCIgb3BhY2l0eT0iMC44NSIvPgogIDxwYXRoIGQ9Ik0zNTUgMTkwIFE0NDIgMTg4IDQ5NCAyMDIgUTUzMyAyMTcgNTUyIDI0MiBMNTYyIDI5NyBMMzU1IDI1MloiIGZpbGw9IiMxZjFmM2MiIG9wYWNpdHk9IjAuODUiLz4KICA8cGF0aCBkPSJNMTQ4IDI4NSBRMjIyIDIzMiAzNjIgMjI4IFE0NzIgMjI0IDU2MiAyNTYiIHN0cm9rZT0idXJsKCNoZzEpIiBzdHJva2Utd2lkdGg9IjUiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgZmlsdGVyPSJ1cmwoI2hnbG93KSIvPgogIDxwYXRoIGQ9Ik0xNDggMjcyIFEyMjIgMjE5IDM2MiAyMTUgUTQ3MiAyMTEgNTYyIDI0MyIgc3Ryb2tlPSJ1cmwoI2hnMSkiIHN0cm9rZS13aWR0aD0iMiIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBvcGFjaXR5PSIwLjQiLz4KICA8cmVjdCB4PSI1NDIiIHk9IjIwMiIgd2lkdGg9IjMwIiBoZWlnaHQ9IjcyIiByeD0iOCIgZmlsbD0iI2ZmM2M3OCIgb3BhY2l0eT0iMC45NSIvPgogIDxyZWN0IHg9IjU1MCIgeT0iMjEyIiB3aWR0aD0iMTUiIGhlaWdodD0iNTIiIHJ4PSI0IiBmaWxsPSJ1cmwoI2hnMSkiLz4KICA8cGF0aCBkPSJNMjQyIDE5MCBRMjcyIDE3NyAzMDQgMTc0IEwzMTQgMTg3IFEyODQgMTkwIDI1MiAyMDJaIiBmaWxsPSIjMmMyYzRlIi8+CiAgPHBhdGggZD0iTTEzMCAzMDIgUTEzMCAyNjcgMTYyIDI0NyBRMTg2IDIzNCAyMTIgMjM3IEwyMDIgMzAyWiIgZmlsbD0iIzIyMjI0NiIvPgogIDxsaW5lIHgxPSIyNTgiIHkxPSIxOTIiIHgyPSIzNDUiIHkyPSIxODgiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMi41IiBvcGFjaXR5PSIwLjg1Ii8+CiAgPGxpbmUgeDE9IjI1OCIgeTE9IjIwNSIgeDI9IjM0NSIgeTI9IjIwMSIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIyLjUiIG9wYWNpdHk9IjAuODUiLz4KICA8bGluZSB4MT0iMjU4IiB5MT0iMjE4IiB4Mj0iMzQ1IiB5Mj0iMjE0IiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjIuNSIgb3BhY2l0eT0iMC44Ii8+CiAgPGxpbmUgeDE9IjI2MCIgeTE9IjIzMSIgeDI9IjM0NSIgeTI9IjIyNyIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIyIiBvcGFjaXR5PSIwLjciLz4KICA8bGluZSB4MT0iMjYzIiB5MT0iMjQ0IiB4Mj0iMzQ1IiB5Mj0iMjQwIiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjIiIG9wYWNpdHk9IjAuNiIvPgogIDxjaXJjbGUgY3g9IjQyOCIgY3k9IjI0MiIgcj0iMTYiIGZpbGw9InVybCgjaGcxKSIgb3BhY2l0eT0iMC45NSIgZmlsdGVyPSJ1cmwoI2hnbG93KSIvPgogIDx0ZXh0IHg9IjQyOCIgeT0iMjQ3IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjExIiBmaWxsPSJ3aGl0ZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtd2VpZ2h0PSJib2xkIj5BPC90ZXh0PgogIDxwYXRoIGQ9Ik0yMDIgMjAyIFEzMDQgMTc3IDQyMiAxODAiIHN0cm9rZT0icmdiYSgyNTUsMjU1LDI1NSwwLjEyKSIgc3Ryb2tlLXdpZHRoPSIyIiBmaWxsPSJub25lIi8+Cjwvc3ZnPg==" alt="Allegiance Shoes Collection" class="main-shoe">
+    </div>
+  </section>
+
+  <section class="stats">
+    <div class="stat-card">
+      <h2>250K+</h2>
+      <p>Global Style Leaders</p>
+    </div>
+    <div class="stat-card">
+      <h2>120+</h2>
+      <p>Exclusive Designs</p>
+    </div>
+    <div class="stat-card">
+      <h2>4.9★</h2>
+      <p>Luxury Rated Comfort</p>
+    </div>
+  </section>
+
+  <section class="collection" id="collection">
+    <h2 class="section-title">Signature <span class="gradient-text">Drops</span></h2>
+    <p class="section-sub">Curated statement sneakers crafted to redefine digital fashion culture and real-world streetwear impact.</p>
+
+    <div class="product-grid">
+      <div class="product-card">
+        <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MDAgMzAwIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iczFnIiB4MT0iMCUiIHkxPSIwJSIgeDI9IjEwMCUiIHkyPSIxMDAlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3R5bGU9InN0b3AtY29sb3I6I2ZmM2M3OCIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3R5bGU9InN0b3AtY29sb3I6I2ZmNzA0MyIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxyYWRpYWxHcmFkaWVudCBpZD0iczFiZyIgY3g9IjU1JSIgY3k9IjUwJSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0eWxlPSJzdG9wLWNvbG9yOiNmZjNjNzgyMCIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3R5bGU9InN0b3AtY29sb3I6dHJhbnNwYXJlbnQiLz4KICAgIDwvcmFkaWFsR3JhZGllbnQ+CiAgICA8ZmlsdGVyIGlkPSJzZzEiPjxmZUdhdXNzaWFuQmx1ciBzdGREZXZpYXRpb249IjQiIHJlc3VsdD0iYiIvPjxmZU1lcmdlPjxmZU1lcmdlTm9kZSBpbj0iYiIvPjxmZU1lcmdlTm9kZSBpbj0iU291cmNlR3JhcGhpYyIvPjwvZmVNZXJnZT48L2ZpbHRlcj4KICA8L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjUwMCIgaGVpZ2h0PSIzMDAiIGZpbGw9IiMxNDAwMDgiIHJ4PSIxMiIvPgogIDxjaXJjbGUgY3g9IjMwMCIgY3k9IjE1MCIgcj0iMTgwIiBmaWxsPSJ1cmwoI3MxYmcpIi8+CiAgPGVsbGlwc2UgY3g9IjI1MCIgY3k9IjI2OCIgcng9IjE1NSIgcnk9IjExIiBmaWxsPSJyZ2JhKDAsMCwwLDAuNDUpIi8+CiAgPHBhdGggZD0iTTc1IDI0OCBRMTAwIDI2MiAxOTUgMjY2IEwzODUgMjYzIFE0MzIgMjU3IDQ0OCAyNDAgTDQzOCAyMjUgUTM2OCAyMzQgMTk1IDIzMiBMODUgMjI5WiIgZmlsbD0iIzBkMGQwZCIvPgogIDxwYXRoIGQ9Ik03OSAyMjkgUTE5NSAyMzYgMTk1IDIzMyBMNDQwIDIyNiBMNDM1IDIxOSBMODMgMjIxWiIgZmlsbD0iIzE4MTgxOCIvPgogIDxwYXRoIGQ9Ik04MSAyMjAgTDQzNyAyMTggTDQzMyAyMTMgTDg1IDIxNVoiIGZpbGw9InVybCgjczFnKSIgb3BhY2l0eT0iMC45Ii8+CiAgPHBhdGggZD0iTTk1IDIxOCBRMTAyIDE2NCAxNTQgMTM4IFEyMDQgMTE2IDI4MCAxMTQgUTM1NCAxMTIgMzkwIDEyOCBRNDIwIDE0MyA0MzAgMTcyIEw0MzQgMjE4WiIgZmlsbD0iIzFjMDUxMCIvPgogIDxwYXRoIGQ9Ik0xMDggMjE0IFExMTAgMTc2IDE0OCAxNTQgUTE5NiAxMzQgMjgwIDEzMiBMMjgwIDE3OCBRMjEyIDE4MCAxNjQgMTkzWiIgZmlsbD0iIzJhMDgxOCIgb3BhY2l0eT0iMC45Ii8+CiAgPHBhdGggZD0iTTI4MCAxMzIgUTM1MCAxMzAgMzg2IDE0MyBRNDEwIDE1NCA0MjAgMTc2IEw0MjQgMjE0IEwyODAgMTc4WiIgZmlsbD0iIzIyMDYxMiIgb3BhY2l0eT0iMC45Ii8+CiAgPHBhdGggZD0iTTEwNiAyMDQgUTE3NCAxNjAgMjk0IDE1NyBRMzg2IDE1MyA0MzIgMTgwIiBzdHJva2U9InVybCgjczFnKSIgc3Ryb2tlLXdpZHRoPSI0LjUiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgZmlsdGVyPSJ1cmwoI3NnMSkiLz4KICA8cmVjdCB4PSIzOTIiIHk9IjEzMCIgd2lkdGg9IjI2IiBoZWlnaHQ9IjU4IiByeD0iNiIgZmlsbD0iI2ZmM2M3OCIvPgogIDxwYXRoIGQ9Ik0xNzAgMTE0IFEyMDggMTAzIDI0MCAxMDEgTDI0NiAxMTMgUTIxNiAxMTYgMTg0IDEyNloiIGZpbGw9IiMyMDA4MTAiLz4KICA8cGF0aCBkPSJNOTUgMjE4IFE5NSAxOTUgMTIwIDE4MCBRMTQwIDE3MCAxNjIgMTczIEwxNTMgMjE4WiIgZmlsbD0iIzE2MDQwNiIvPgogIDxsaW5lIHgxPSIxODMiIHkxPSIxMDQiIHgyPSIyNjgiIHkyPSIxMDAiIHN0cm9rZT0icmdiYSgyNTUsMjU1LDI1NSwwLjgyKSIgc3Ryb2tlLXdpZHRoPSIyLjUiLz4KICA8bGluZSB4MT0iMTgzIiB5MT0iMTE1IiB4Mj0iMjY4IiB5Mj0iMTExIiBzdHJva2U9InJnYmEoMjU1LDI1NSwyNTUsMC44MikiIHN0cm9rZS13aWR0aD0iMi41Ii8+CiAgPGxpbmUgeDE9IjE4NCIgeTE9IjEyNiIgeDI9IjI2OCIgeTI9IjEyMiIgc3Ryb2tlPSJyZ2JhKDI1NSwyNTUsMjU1LDAuNzgpIiBzdHJva2Utd2lkdGg9IjIuNSIvPgogIDxsaW5lIHgxPSIxODUiIHkxPSIxMzciIHgyPSIyNjgiIHkyPSIxMzMiIHN0cm9rZT0icmdiYSgyNTUsMjU1LDI1NSwwLjY4KSIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgPGxpbmUgeDE9IjE4NyIgeTE9IjE0OCIgeDI9IjI2OCIgeTI9IjE0NCIgc3Ryb2tlPSJyZ2JhKDI1NSwyNTUsMjU1LDAuNTUpIiBzdHJva2Utd2lkdGg9IjIiLz4KICA8Y2lyY2xlIGN4PSIzNDgiIGN5PSIxNjIiIHI9IjEzIiBmaWxsPSJ1cmwoI3MxZykiIGZpbHRlcj0idXJsKCNzZzEpIi8+CiAgPHRleHQgeD0iMzQ4IiB5PSIxNjciIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iOSIgZmlsbD0id2hpdGUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXdlaWdodD0iYm9sZCI+QTwvdGV4dD4KPC9zdmc+" alt="Velocity Red">
+        <h3>Velocity Fusion</h3>
+        <p>Bold athletic silhouette with trend-forward precision.</p>
+        <div class="price-row">
+          <span class="price">$189</span>
+          <button class="mini-btn">Buy Now</button>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MDAgMzAwIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iczJnIiB4MT0iMCUiIHkxPSIwJSIgeDI9IjEwMCUiIHkyPSIxMDAlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3R5bGU9InN0b3AtY29sb3I6IzAwZTVmZiIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3R5bGU9InN0b3AtY29sb3I6IzdiMmZmZiIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxyYWRpYWxHcmFkaWVudCBpZD0iczJiZyIgY3g9IjU1JSIgY3k9IjUwJSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0eWxlPSJzdG9wLWNvbG9yOiMwMGU1ZmYxOCIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3R5bGU9InN0b3AtY29sb3I6dHJhbnNwYXJlbnQiLz4KICAgIDwvcmFkaWFsR3JhZGllbnQ+CiAgICA8ZmlsdGVyIGlkPSJzZzIiPjxmZUdhdXNzaWFuQmx1ciBzdGREZXZpYXRpb249IjQiIHJlc3VsdD0iYiIvPjxmZU1lcmdlPjxmZU1lcmdlTm9kZSBpbj0iYiIvPjxmZU1lcmdlTm9kZSBpbj0iU291cmNlR3JhcGhpYyIvPjwvZmVNZXJnZT48L2ZpbHRlcj4KICA8L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjUwMCIgaGVpZ2h0PSIzMDAiIGZpbGw9IiMwMDBhMTgiIHJ4PSIxMiIvPgogIDxjaXJjbGUgY3g9IjMwMCIgY3k9IjE1MCIgcj0iMTgwIiBmaWxsPSJ1cmwoI3MyYmcpIi8+CiAgPGVsbGlwc2UgY3g9IjI1MCIgY3k9IjI2OCIgcng9IjE1NSIgcnk9IjExIiBmaWxsPSJyZ2JhKDAsMCwwLDAuNDUpIi8+CiAgPHBhdGggZD0iTTc1IDI0OCBRMTAwIDI2MiAxOTUgMjY2IEwzODUgMjYzIFE0MzIgMjU3IDQ0OCAyNDAgTDQzOCAyMjUgUTM2OCAyMzQgMTk1IDIzMiBMODUgMjI5WiIgZmlsbD0iIzA4MDgwZiIvPgogIDxwYXRoIGQ9Ik03OSAyMjkgUTE5NSAyMzYgMTk1IDIzMyBMNDQwIDIyNiBMNDM1IDIxOSBMODMgMjIxWiIgZmlsbD0iIzEyMTIxZSIvPgogIDxwYXRoIGQ9Ik04MSAyMjAgTDQzNyAyMTggTDQzMyAyMTMgTDg1IDIxNVoiIGZpbGw9InVybCgjczJnKSIgb3BhY2l0eT0iMC45Ii8+CiAgPHBhdGggZD0iTTk1IDIxOCBRMTAyIDE2NCAxNTQgMTM4IFEyMDQgMTE2IDI4MCAxMTQgUTM1NCAxMTIgMzkwIDEyOCBRNDIwIDE0MyA0MzAgMTcyIEw0MzQgMjE4WiIgZmlsbD0iIzA1MDUyMCIvPgogIDxwYXRoIGQ9Ik0xMDggMjE0IFExMTAgMTc2IDE0OCAxNTQgUTE5NiAxMzQgMjgwIDEzMiBMMjgwIDE3OCBRMjEyIDE4MCAxNjQgMTkzWiIgZmlsbD0iIzBhMGEyZSIgb3BhY2l0eT0iMC45Ii8+CiAgPHBhdGggZD0iTTI4MCAxMzIgUTM1MCAxMzAgMzg2IDE0MyBRNDEwIDE1NCA0MjAgMTc2IEw0MjQgMjE0IEwyODAgMTc4WiIgZmlsbD0iIzA3MDcyOCIgb3BhY2l0eT0iMC45Ii8+CiAgPHBhdGggZD0iTTEwNiAyMDQgUTE3NCAxNjAgMjk0IDE1NyBRMzg2IDE1MyA0MzIgMTgwIiBzdHJva2U9InVybCgjczJnKSIgc3Ryb2tlLXdpZHRoPSI0LjUiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgZmlsdGVyPSJ1cmwoI3NnMikiLz4KICA8cGF0aCBkPSJNMTA2IDE5MyBRMTc0IDE0OSAyOTQgMTQ2IFEzODYgMTQyIDQzMiAxNjkiIHN0cm9rZT0idXJsKCNzMmcpIiBzdHJva2Utd2lkdGg9IjIiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgb3BhY2l0eT0iMC4zNSIvPgogIDxyZWN0IHg9IjM5MiIgeT0iMTMwIiB3aWR0aD0iMjYiIGhlaWdodD0iNTgiIHJ4PSI2IiBmaWxsPSIjMDBlNWZmIi8+CiAgPHBhdGggZD0iTTE3MCAxMTQgUTIwOCAxMDMgMjQwIDEwMSBMMjQ2IDExMyBRMjE2IDExNiAxODQgMTI2WiIgZmlsbD0iIzA4MDgyMCIvPgogIDxwYXRoIGQ9Ik05NSAyMTggUTk1IDE5NSAxMjAgMTgwIFExNDAgMTcwIDE2MiAxNzMgTDE1MyAyMThaIiBmaWxsPSIjMDYwNjE4Ii8+CiAgPGxpbmUgeDE9IjE4MyIgeTE9IjEwNCIgeDI9IjI2OCIgeTI9IjEwMCIgc3Ryb2tlPSJyZ2JhKDI1NSwyNTUsMjU1LDAuODIpIiBzdHJva2Utd2lkdGg9IjIuNSIvPgogIDxsaW5lIHgxPSIxODMiIHkxPSIxMTUiIHgyPSIyNjgiIHkyPSIxMTEiIHN0cm9rZT0icmdiYSgyNTUsMjU1LDI1NSwwLjgyKSIgc3Ryb2tlLXdpZHRoPSIyLjUiLz4KICA8bGluZSB4MT0iMTg0IiB5MT0iMTI2IiB4Mj0iMjY4IiB5Mj0iMTIyIiBzdHJva2U9InJnYmEoMjU1LDI1NSwyNTUsMC43OCkiIHN0cm9rZS13aWR0aD0iMi41Ii8+CiAgPGxpbmUgeDE9IjE4NSIgeTE9IjEzNyIgeDI9IjI2OCIgeTI9IjEzMyIgc3Ryb2tlPSJyZ2JhKDI1NSwyNTUsMjU1LDAuNjgpIiBzdHJva2Utd2lkdGg9IjIiLz4KICA8bGluZSB4MT0iMTg3IiB5MT0iMTQ4IiB4Mj0iMjY4IiB5Mj0iMTQ0IiBzdHJva2U9InJnYmEoMjU1LDI1NSwyNTUsMC41NSkiIHN0cm9rZS13aWR0aD0iMiIvPgogIDxjaXJjbGUgY3g9IjM0OCIgY3k9IjE2MiIgcj0iMTMiIGZpbGw9InVybCgjczJnKSIgZmlsdGVyPSJ1cmwoI3NnMikiLz4KICA8dGV4dCB4PSIzNDgiIHk9IjE2NyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSI5IiBmaWxsPSJ3aGl0ZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtd2VpZ2h0PSJib2xkIj5BPC90ZXh0Pgo8L3N2Zz4=" alt="Urban Elite">
+        <h3>Urban Legacy</h3>
+        <p>Luxury lifestyle sneaker with premium statement edge.</p>
+        <div class="price-row">
+          <span class="price">$210</span>
+          <button class="mini-btn">Buy Now</button>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MDAgMzAwIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iczNnIiB4MT0iMCUiIHkxPSIwJSIgeDI9IjEwMCUiIHkyPSIxMDAlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3R5bGU9InN0b3AtY29sb3I6IzM5ZmYxNCIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3R5bGU9InN0b3AtY29sb3I6IzAwZTVmZiIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxyYWRpYWxHcmFkaWVudCBpZD0iczNiZyIgY3g9IjU1JSIgY3k9IjUwJSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0eWxlPSJzdG9wLWNvbG9yOiMzOWZmMTQxOCIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3R5bGU9InN0b3AtY29sb3I6dHJhbnNwYXJlbnQiLz4KICAgIDwvcmFkaWFsR3JhZGllbnQ+CiAgICA8ZmlsdGVyIGlkPSJzZzMiPjxmZUdhdXNzaWFuQmx1ciBzdGREZXZpYXRpb249IjQiIHJlc3VsdD0iYiIvPjxmZU1lcmdlPjxmZU1lcmdlTm9kZSBpbj0iYiIvPjxmZU1lcmdlTm9kZSBpbj0iU291cmNlR3JhcGhpYyIvPjwvZmVNZXJnZT48L2ZpbHRlcj4KICA8L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjUwMCIgaGVpZ2h0PSIzMDAiIGZpbGw9IiMwMzBhMDIiIHJ4PSIxMiIvPgogIDxjaXJjbGUgY3g9IjMwMCIgY3k9IjE1MCIgcj0iMTgwIiBmaWxsPSJ1cmwoI3MzYmcpIi8+CiAgPGVsbGlwc2UgY3g9IjI1MCIgY3k9IjI2OCIgcng9IjE1NSIgcnk9IjExIiBmaWxsPSJyZ2JhKDAsMCwwLDAuNDUpIi8+CiAgPHBhdGggZD0iTTc1IDI0OCBRMTAwIDI2MiAxOTUgMjY2IEwzODUgMjYzIFE0MzIgMjU3IDQ0OCAyNDAgTDQzOCAyMjUgUTM2OCAyMzQgMTk1IDIzMiBMODUgMjI5WiIgZmlsbD0iIzA2MGMwNCIvPgogIDxwYXRoIGQ9Ik03OSAyMjkgUTE5NSAyMzYgMTk1IDIzMyBMNDQwIDIyNiBMNDM1IDIxOSBMODMgMjIxWiIgZmlsbD0iIzBlMTYwYyIvPgogIDxwYXRoIGQ9Ik04MSAyMjAgTDQzNyAyMTggTDQzMyAyMTMgTDg1IDIxNVoiIGZpbGw9InVybCgjczNnKSIgb3BhY2l0eT0iMC45Ii8+CiAgPHBhdGggZD0iTTk1IDIxOCBRMTAyIDE2NCAxNTQgMTM4IFEyMDQgMTE2IDI4MCAxMTQgUTM1NCAxMTIgMzkwIDEyOCBRNDIwIDE0MyA0MzAgMTcyIEw0MzQgMjE4WiIgZmlsbD0iIzA0MGUwNCIvPgogIDxwYXRoIGQ9Ik0xMDggMjE0IFExMTAgMTc2IDE0OCAxNTQgUTE5NiAxMzQgMjgwIDEzMiBMMjgwIDE3OCBRMjEyIDE4MCAxNjQgMTkzWiIgZmlsbD0iIzA4MTYwOCIgb3BhY2l0eT0iMC45Ii8+CiAgPHBhdGggZD0iTTI4MCAxMzIgUTM1MCAxMzAgMzg2IDE0MyBRNDEwIDE1NCA0MjAgMTc2IEw0MjQgMjE0IEwyODAgMTc4WiIgZmlsbD0iIzA2MTAwNiIgb3BhY2l0eT0iMC45Ii8+CiAgPHBhdGggZD0iTTEwNiAyMDQgUTE3NCAxNjAgMjk0IDE1NyBRMzg2IDE1MyA0MzIgMTgwIiBzdHJva2U9InVybCgjczNnKSIgc3Ryb2tlLXdpZHRoPSI0LjUiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgZmlsdGVyPSJ1cmwoI3NnMykiLz4KICA8cmVjdCB4PSIzOTIiIHk9IjEzMCIgd2lkdGg9IjI2IiBoZWlnaHQ9IjU4IiByeD0iNiIgZmlsbD0iIzM5ZmYxNCIvPgogIDxwYXRoIGQ9Ik0xNzAgMTE0IFEyMDggMTAzIDI0MCAxMDEgTDI0NiAxMTMgUTIxNiAxMTYgMTg0IDEyNloiIGZpbGw9IiMwNjBlMDYiLz4KICA8cGF0aCBkPSJNOTUgMjE4IFE5NSAxOTUgMTIwIDE4MCBRMTQwIDE3MCAxNjIgMTczIEwxNTMgMjE4WiIgZmlsbD0iIzA0MGMwNCIvPgogIDxsaW5lIHgxPSIxODMiIHkxPSIxMDQiIHgyPSIyNjgiIHkyPSIxMDAiIHN0cm9rZT0icmdiYSgyNTUsMjU1LDI1NSwwLjgyKSIgc3Ryb2tlLXdpZHRoPSIyLjUiLz4KICA8bGluZSB4MT0iMTgzIiB5MT0iMTE1IiB4Mj0iMjY4IiB5Mj0iMTExIiBzdHJva2U9InJnYmEoMjU1LDI1NSwyNTUsMC44MikiIHN0cm9rZS13aWR0aD0iMi41Ii8+CiAgPGxpbmUgeDE9IjE4NCIgeTE9IjEyNiIgeDI9IjI2OCIgeTI9IjEyMiIgc3Ryb2tlPSJyZ2JhKDI1NSwyNTUsMjU1LDAuNzgpIiBzdHJva2Utd2lkdGg9IjIuNSIvPgogIDxsaW5lIHgxPSIxODUiIHkxPSIxMzciIHgyPSIyNjgiIHkyPSIxMzMiIHN0cm9rZT0icmdiYSgyNTUsMjU1LDI1NSwwLjY4KSIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgPGxpbmUgeDE9IjE4NyIgeTE9IjE0OCIgeDI9IjI2OCIgeTI9IjE0NCIgc3Ryb2tlPSJyZ2JhKDI1NSwyNTUsMjU1LDAuNTUpIiBzdHJva2Utd2lkdGg9IjIiLz4KICA8Y2lyY2xlIGN4PSIzNDgiIGN5PSIxNjIiIHI9IjEzIiBmaWxsPSJ1cmwoI3MzZykiIGZpbHRlcj0idXJsKCNzZzMpIi8+CiAgPHRleHQgeD0iMzQ4IiB5PSIxNjciIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iOSIgZmlsbD0id2hpdGUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXdlaWdodD0iYm9sZCI+QTwvdGV4dD4KPC9zdmc+" alt="Street Runner">
+        <h3>Neo Street Runner</h3>
+        <p>Performance meets social-first aesthetics.</p>
+        <div class="price-row">
+          <span class="price">$175</span>
+          <button class="mini-btn">Buy Now</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="about-box">
+      <h2 class="section-title" style="text-align:left; font-size:2.8rem;">Why Allegiance?</h2>
+      <p class="section-sub" style="text-align:left; margin:20px 0;">We build more than shoes — we create cultural identity through innovation, luxury, and unforgettable design.</p>
+      <ul class="features">
+        <li>Premium engineered comfort technology</li>
+        <li>Luxury-grade materials & craftsmanship</li>
+        <li>Social-media optimized aesthetic identity</li>
+        <li>Exclusive limited-edition product drops</li>
+      </ul>
+    </div>
+
+    <div class="about-box">
+      <h3 style="font-size:2rem; margin-bottom:20px;">Brand Vision</h3>
+      <p style="color:var(--muted); line-height:1.9;">Allegiance exists to merge elite sneaker culture with high-conversion digital presence. Every launch is designed to feel iconic, premium, and viral.</p>
+    </div>
+  </section>
+
+  <footer id="contact">
+    <h3 class="logo" style="margin-bottom:15px;">ALLEGIANCE</h3>
+    <p>Luxury Footwear for the Next Generation.</p>
+    <p style="margin-top:15px;">© 2026 Allegiance. Crafted for impact.</p>
+    <section class="collection" id="gallery">
+    <h2 class="section-title">Brand <span class="gradient-text">Gallery</span></h2>
+    <p class="section-sub">A visual journey through Allegiance’s premium craftsmanship, trendsetting drops, and iconic design language.</p>
+    <div class="product-grid">
+      <div class="product-card"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MDAgMzAwIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZ2cxIiB4MT0iMCUiIHkxPSIwJSIgeDI9IjEwMCUiIHkyPSIxMDAlIj48c3RvcCBvZmZzZXQ9IjAlIiBzdHlsZT0ic3RvcC1jb2xvcjojZmYzYzc4Ii8+PHN0b3Agb2Zmc2V0PSIxMDAlIiBzdHlsZT0ic3RvcC1jb2xvcjojMDBlNWZmIi8+PC9saW5lYXJHcmFkaWVudD4KICAgIDxyYWRpYWxHcmFkaWVudCBpZD0iZ2cxYmciIGN4PSI1MCUiIGN5PSI1NSUiPjxzdG9wIG9mZnNldD0iMCUiIHN0eWxlPSJzdG9wLWNvbG9yOiNmZjNjNzgyOCIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3R5bGU9InN0b3AtY29sb3I6dHJhbnNwYXJlbnQiLz48L3JhZGlhbEdyYWRpZW50PgogICAgPGZpbHRlciBpZD0iZ2dsMSI+PGZlR2F1c3NpYW5CbHVyIHN0ZERldmlhdGlvbj0iNSIgcmVzdWx0PSJiIi8+PGZlTWVyZ2U+PGZlTWVyZ2VOb2RlIGluPSJiIi8+PGZlTWVyZ2VOb2RlIGluPSJTb3VyY2VHcmFwaGljIi8+PC9mZU1lcmdlPjwvZmlsdGVyPgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iNTAwIiBoZWlnaHQ9IjMwMCIgZmlsbD0iIzEwMDAyMCIgcng9IjEyIi8+CiAgPGNpcmNsZSBjeD0iMjUwIiBjeT0iMTYwIiByPSIyMDAiIGZpbGw9InVybCgjZ2cxYmcpIi8+CiAgPHJlY3QgeD0iMCIgeT0iMjQwIiB3aWR0aD0iNTAwIiBoZWlnaHQ9IjYwIiBmaWxsPSIjMDgwMDEwIiByeD0iMCIvPgogIDxsaW5lIHgxPSIwIiB5MT0iMjQwIiB4Mj0iNTAwIiB5Mj0iMjQwIiBzdHJva2U9InVybCgjZ2cxKSIgc3Ryb2tlLXdpZHRoPSIxLjUiIG9wYWNpdHk9IjAuNyIvPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDU1LDU1KSBzY2FsZSgwLjc4KSI+CiAgICA8ZWxsaXBzZSBjeD0iMjUwIiBjeT0iMjU1IiByeD0iMTY1IiByeT0iMTEiIGZpbGw9InJnYmEoMjU1LDYwLDEyMCwwLjIpIi8+CiAgICA8cGF0aCBkPSJNNzggMjQwIFExMDggMjU2IDIwOCAyNjAgTDM5NSAyNTYgUTQ0MiAyNTAgNDU2IDIzMyBMNDQ2IDIxOCBRMzc0IDIyNyAyMDggMjI1IEw4OCAyMjJaIiBmaWxsPSIjMGUwMDBlIi8+CiAgICA8cGF0aCBkPSJNODIgMjIyIEw0NDggMjE5IEw0NDQgMjEyIEw4NiAyMTRaIiBmaWxsPSJ1cmwoI2dnMSkiIG9wYWNpdHk9IjAuOSIvPgogICAgPHBhdGggZD0iTTk4IDIyMCBRMTA2IDE1OCAxNjAgMTMzIFEyMTIgMTEwIDI5MiAxMDggUTM2OCAxMDYgNDA2IDEyMiBRNDM2IDEzNiA0NDYgMTY0IEw0NTAgMjIwWiIgZmlsbD0iIzE4MDAyOCIvPgogICAgPHBhdGggZD0iTTExMCAyMTYgUTExMyAxNzcgMTUwIDE1NSBRMjAwIDEzNCAyOTIgMTMyIEwyOTIgMTc4IFEyMjAgMTgwIDE2OCAxOTJaIiBmaWxsPSIjMjIwMDM4IiBvcGFjaXR5PSIwLjkiLz4KICAgIDxwYXRoIGQ9Ik0yOTIgMTMyIFEzNjQgMTMwIDQwMiAxNDMgUTQyNCAxNTQgNDM0IDE3NSBMNDM4IDIxNiBMMjkyIDE3OFoiIGZpbGw9IiMxYzAwMzAiIG9wYWNpdHk9IjAuOSIvPgogICAgPHBhdGggZD0iTTExMCAyMDUgUTE4MCAxNjAgMjk4IDE1NiBRMzkwIDE1MiA0NDAgMTc4IiBzdHJva2U9InVybCgjZ2cxKSIgc3Ryb2tlLXdpZHRoPSI1IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiIGZpbHRlcj0idXJsKCNnZ2wxKSIvPgogICAgPHJlY3QgeD0iNDA4IiB5PSIxMjQiIHdpZHRoPSIyNiIgaGVpZ2h0PSI1OCIgcng9IjYiIGZpbGw9IiNmZjNjNzgiLz4KICAgIDxsaW5lIHgxPSIxODYiIHkxPSIxMTAiIHgyPSIyNzIiIHkyPSIxMDYiIHN0cm9rZT0icmdiYSgyNTUsMjU1LDI1NSwwLjgpIiBzdHJva2Utd2lkdGg9IjIuNSIvPgogICAgPGxpbmUgeDE9IjE4NiIgeTE9IjEyMSIgeDI9IjI3MiIgeTI9IjExNyIgc3Ryb2tlPSJyZ2JhKDI1NSwyNTUsMjU1LDAuOCkiIHN0cm9rZS13aWR0aD0iMi41Ii8+CiAgICA8bGluZSB4MT0iMTg3IiB5MT0iMTMyIiB4Mj0iMjcyIiB5Mj0iMTI4IiBzdHJva2U9InJnYmEoMjU1LDI1NSwyNTUsMC43NSkiIHN0cm9rZS13aWR0aD0iMi41Ii8+CiAgICA8bGluZSB4MT0iMTg5IiB5MT0iMTQzIiB4Mj0iMjcyIiB5Mj0iMTM5IiBzdHJva2U9InJnYmEoMjU1LDI1NSwyNTUsMC42NSkiIHN0cm9rZS13aWR0aD0iMiIvPgogICAgPGNpcmNsZSBjeD0iMzUyIiBjeT0iMTYyIiByPSIxMyIgZmlsbD0idXJsKCNnZzEpIiBmaWx0ZXI9InVybCgjZ2dsMSkiLz4KICAgIDx0ZXh0IHg9IjM1MiIgeT0iMTY3IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjkiIGZpbGw9IndoaXRlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC13ZWlnaHQ9ImJvbGQiPkE8L3RleHQ+CiAgPC9nPgogIDx0ZXh0IHg9IjI1MCIgeT0iMjcwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjExIiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LDAuNDUpIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgbGV0dGVyLXNwYWNpbmc9IjUiPkxVWFVSWSBTVFJFRVRXRUFSPC90ZXh0Pgo8L3N2Zz4=" alt="Gallery 1"><h3>Luxury Streetwear</h3><p>Bold silhouettes for next-generation style icons.</p></div>
+      <div class="product-card"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MDAgMzAwIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZ2cyIiB4MT0iMCUiIHkxPSIwJSIgeDI9IjEwMCUiIHkyPSIxMDAlIj48c3RvcCBvZmZzZXQ9IjAlIiBzdHlsZT0ic3RvcC1jb2xvcjojMDBlNWZmIi8+PHN0b3Agb2Zmc2V0PSIxMDAlIiBzdHlsZT0ic3RvcC1jb2xvcjojN2IyZmZmIi8+PC9saW5lYXJHcmFkaWVudD4KICAgIDxyYWRpYWxHcmFkaWVudCBpZD0iZ2cyYmciIGN4PSI1MCUiIGN5PSI1NSUiPjxzdG9wIG9mZnNldD0iMCUiIHN0eWxlPSJzdG9wLWNvbG9yOiMwMGU1ZmYyMiIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3R5bGU9InN0b3AtY29sb3I6dHJhbnNwYXJlbnQiLz48L3JhZGlhbEdyYWRpZW50PgogICAgPGZpbHRlciBpZD0iZ2dsMiI+PGZlR2F1c3NpYW5CbHVyIHN0ZERldmlhdGlvbj0iNSIgcmVzdWx0PSJiIi8+PGZlTWVyZ2U+PGZlTWVyZ2VOb2RlIGluPSJiIi8+PGZlTWVyZ2VOb2RlIGluPSJTb3VyY2VHcmFwaGljIi8+PC9mZU1lcmdlPjwvZmlsdGVyPgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iNTAwIiBoZWlnaHQ9IjMwMCIgZmlsbD0iIzAwMGExYSIgcng9IjEyIi8+CiAgPGNpcmNsZSBjeD0iMjUwIiBjeT0iMTYwIiByPSIyMDAiIGZpbGw9InVybCgjZ2cyYmcpIi8+CiAgPHJlY3QgeD0iMCIgeT0iMjQwIiB3aWR0aD0iNTAwIiBoZWlnaHQ9IjYwIiBmaWxsPSIjMDAwNDA4IiByeD0iMCIvPgogIDxsaW5lIHgxPSIwIiB5MT0iMjQwIiB4Mj0iNTAwIiB5Mj0iMjQwIiBzdHJva2U9InVybCgjZ2cyKSIgc3Ryb2tlLXdpZHRoPSIxLjUiIG9wYWNpdHk9IjAuNyIvPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDU1LDU1KSBzY2FsZSgwLjc4KSI+CiAgICA8ZWxsaXBzZSBjeD0iMjUwIiBjeT0iMjU1IiByeD0iMTY1IiByeT0iMTEiIGZpbGw9InJnYmEoMCwyMjksMjU1LDAuMTgpIi8+CiAgICA8cGF0aCBkPSJNNzggMjQwIFExMDggMjU2IDIwOCAyNjAgTDM5NSAyNTYgUTQ0MiAyNTAgNDU2IDIzMyBMNDQ2IDIxOCBRMzc0IDIyNyAyMDggMjI1IEw4OCAyMjJaIiBmaWxsPSIjMDYwNjBlIi8+CiAgICA8cGF0aCBkPSJNODIgMjIyIEw0NDggMjE5IEw0NDQgMjEyIEw4NiAyMTRaIiBmaWxsPSJ1cmwoI2dnMikiIG9wYWNpdHk9IjAuOSIvPgogICAgPHBhdGggZD0iTTk4IDIyMCBRMTA2IDE1OCAxNjAgMTMzIFEyMTIgMTEwIDI5MiAxMDggUTM2OCAxMDYgNDA2IDEyMiBRNDM2IDEzNiA0NDYgMTY0IEw0NTAgMjIwWiIgZmlsbD0iIzAwMTIyOCIvPgogICAgPHBhdGggZD0iTTExMCAyMTYgUTExMyAxNzcgMTUwIDE1NSBRMjAwIDEzNCAyOTIgMTMyIEwyOTIgMTc4IFEyMjAgMTgwIDE2OCAxOTJaIiBmaWxsPSIjMDAxYTM4IiBvcGFjaXR5PSIwLjkiLz4KICAgIDxwYXRoIGQ9Ik0yOTIgMTMyIFEzNjQgMTMwIDQwMiAxNDMgUTQyNCAxNTQgNDM0IDE3NSBMNDM4IDIxNiBMMjkyIDE3OFoiIGZpbGw9IiMwMDE2MzAiIG9wYWNpdHk9IjAuOSIvPgogICAgPHBhdGggZD0iTTExMCAyMDUgUTE4MCAxNjAgMjk4IDE1NiBRMzkwIDE1MiA0NDAgMTc4IiBzdHJva2U9InVybCgjZ2cyKSIgc3Ryb2tlLXdpZHRoPSI1IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiIGZpbHRlcj0idXJsKCNnZ2wyKSIvPgogICAgPHJlY3QgeD0iNDA4IiB5PSIxMjQiIHdpZHRoPSIyNiIgaGVpZ2h0PSI1OCIgcng9IjYiIGZpbGw9IiMwMGU1ZmYiLz4KICAgIDxsaW5lIHgxPSIxODYiIHkxPSIxMTAiIHgyPSIyNzIiIHkyPSIxMDYiIHN0cm9rZT0icmdiYSgyNTUsMjU1LDI1NSwwLjgpIiBzdHJva2Utd2lkdGg9IjIuNSIvPgogICAgPGxpbmUgeDE9IjE4NiIgeTE9IjEyMSIgeDI9IjI3MiIgeTI9IjExNyIgc3Ryb2tlPSJyZ2JhKDI1NSwyNTUsMjU1LDAuOCkiIHN0cm9rZS13aWR0aD0iMi41Ii8+CiAgICA8bGluZSB4MT0iMTg3IiB5MT0iMTMyIiB4Mj0iMjcyIiB5Mj0iMTI4IiBzdHJva2U9InJnYmEoMjU1LDI1NSwyNTUsMC43NSkiIHN0cm9rZS13aWR0aD0iMi41Ii8+CiAgICA8bGluZSB4MT0iMTg5IiB5MT0iMTQzIiB4Mj0iMjcyIiB5Mj0iMTM5IiBzdHJva2U9InJnYmEoMjU1LDI1NSwyNTUsMC42NSkiIHN0cm9rZS13aWR0aD0iMiIvPgogICAgPGNpcmNsZSBjeD0iMzUyIiBjeT0iMTYyIiByPSIxMyIgZmlsbD0idXJsKCNnZzIpIiBmaWx0ZXI9InVybCgjZ2dsMikiLz4KICAgIDx0ZXh0IHg9IjM1MiIgeT0iMTY3IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjkiIGZpbGw9IndoaXRlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC13ZWlnaHQ9ImJvbGQiPkE8L3RleHQ+CiAgPC9nPgogIDx0ZXh0IHg9IjI1MCIgeT0iMjcwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjExIiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LDAuNDUpIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgbGV0dGVyLXNwYWNpbmc9IjUiPlBFUkZPUk1BTkNFIEVMSVRFPC90ZXh0Pgo8L3N2Zz4=" alt="Gallery 2"><h3>Performance Elite</h3><p>Built for movement, designed for influence.</p></div>
+      <div class="product-card"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MDAgMzAwIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZ2czIiB4MT0iMCUiIHkxPSIwJSIgeDI9IjEwMCUiIHkyPSIxMDAlIj48c3RvcCBvZmZzZXQ9IjAlIiBzdHlsZT0ic3RvcC1jb2xvcjojMzlmZjE0Ii8+PHN0b3Agb2Zmc2V0PSIxMDAlIiBzdHlsZT0ic3RvcC1jb2xvcjojMDBlNWZmIi8+PC9saW5lYXJHcmFkaWVudD4KICAgIDxyYWRpYWxHcmFkaWVudCBpZD0iZ2czYmciIGN4PSI1MCUiIGN5PSI1NSUiPjxzdG9wIG9mZnNldD0iMCUiIHN0eWxlPSJzdG9wLWNvbG9yOiMzOWZmMTQyMiIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3R5bGU9InN0b3AtY29sb3I6dHJhbnNwYXJlbnQiLz48L3JhZGlhbEdyYWRpZW50PgogICAgPGZpbHRlciBpZD0iZ2dsMyI+PGZlR2F1c3NpYW5CbHVyIHN0ZERldmlhdGlvbj0iNSIgcmVzdWx0PSJiIi8+PGZlTWVyZ2U+PGZlTWVyZ2VOb2RlIGluPSJiIi8+PGZlTWVyZ2VOb2RlIGluPSJTb3VyY2VHcmFwaGljIi8+PC9mZU1lcmdlPjwvZmlsdGVyPgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iNTAwIiBoZWlnaHQ9IjMwMCIgZmlsbD0iIzAxMDgwMSIgcng9IjEyIi8+CiAgPGNpcmNsZSBjeD0iMjUwIiBjeT0iMTYwIiByPSIyMDAiIGZpbGw9InVybCgjZ2czYmcpIi8+CiAgPHJlY3QgeD0iMCIgeT0iMjQwIiB3aWR0aD0iNTAwIiBoZWlnaHQ9IjYwIiBmaWxsPSIjMDAwNDAwIiByeD0iMCIvPgogIDxsaW5lIHgxPSIwIiB5MT0iMjQwIiB4Mj0iNTAwIiB5Mj0iMjQwIiBzdHJva2U9InVybCgjZ2czKSIgc3Ryb2tlLXdpZHRoPSIxLjUiIG9wYWNpdHk9IjAuNyIvPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDU1LDU1KSBzY2FsZSgwLjc4KSI+CiAgICA8ZWxsaXBzZSBjeD0iMjUwIiBjeT0iMjU1IiByeD0iMTY1IiByeT0iMTEiIGZpbGw9InJnYmEoNTcsMjU1LDIwLDAuMTgpIi8+CiAgICA8cGF0aCBkPSJNNzggMjQwIFExMDggMjU2IDIwOCAyNjAgTDM5NSAyNTYgUTQ0MiAyNTAgNDU2IDIzMyBMNDQ2IDIxOCBRMzc0IDIyNyAyMDggMjI1IEw4OCAyMjJaIiBmaWxsPSIjMDUwYTA0Ii8+CiAgICA8cGF0aCBkPSJNODIgMjIyIEw0NDggMjE5IEw0NDQgMjEyIEw4NiAyMTRaIiBmaWxsPSJ1cmwoI2dnMykiIG9wYWNpdHk9IjAuOSIvPgogICAgPHBhdGggZD0iTTk4IDIyMCBRMTA2IDE1OCAxNjAgMTMzIFEyMTIgMTEwIDI5MiAxMDggUTM2OCAxMDYgNDA2IDEyMiBRNDM2IDEzNiA0NDYgMTY0IEw0NTAgMjIwWiIgZmlsbD0iIzAzMTAwMyIvPgogICAgPHBhdGggZD0iTTExMCAyMTYgUTExMyAxNzcgMTUwIDE1NSBRMjAwIDEzNCAyOTIgMTMyIEwyOTIgMTc4IFEyMjAgMTgwIDE2OCAxOTJaIiBmaWxsPSIjMDUxODA4IiBvcGFjaXR5PSIwLjkiLz4KICAgIDxwYXRoIGQ9Ik0yOTIgMTMyIFEzNjQgMTMwIDQwMiAxNDMgUTQyNCAxNTQgNDM0IDE3NSBMNDM4IDIxNiBMMjkyIDE3OFoiIGZpbGw9IiMwNDEyMDYiIG9wYWNpdHk9IjAuOSIvPgogICAgPHBhdGggZD0iTTExMCAyMDUgUTE4MCAxNjAgMjk4IDE1NiBRMzkwIDE1MiA0NDAgMTc4IiBzdHJva2U9InVybCgjZ2czKSIgc3Ryb2tlLXdpZHRoPSI1IiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiIGZpbHRlcj0idXJsKCNnZ2wzKSIvPgogICAgPHJlY3QgeD0iNDA4IiB5PSIxMjQiIHdpZHRoPSIyNiIgaGVpZ2h0PSI1OCIgcng9IjYiIGZpbGw9IiMzOWZmMTQiLz4KICAgIDxsaW5lIHgxPSIxODYiIHkxPSIxMTAiIHgyPSIyNzIiIHkyPSIxMDYiIHN0cm9rZT0icmdiYSgyNTUsMjU1LDI1NSwwLjgpIiBzdHJva2Utd2lkdGg9IjIuNSIvPgogICAgPGxpbmUgeDE9IjE4NiIgeTE9IjEyMSIgeDI9IjI3MiIgeTI9IjExNyIgc3Ryb2tlPSJyZ2JhKDI1NSwyNTUsMjU1LDAuOCkiIHN0cm9rZS13aWR0aD0iMi41Ii8+CiAgICA8bGluZSB4MT0iMTg3IiB5MT0iMTMyIiB4Mj0iMjcyIiB5Mj0iMTI4IiBzdHJva2U9InJnYmEoMjU1LDI1NSwyNTUsMC43NSkiIHN0cm9rZS13aWR0aD0iMi41Ii8+CiAgICA8bGluZSB4MT0iMTg5IiB5MT0iMTQzIiB4Mj0iMjcyIiB5Mj0iMTM5IiBzdHJva2U9InJnYmEoMjU1LDI1NSwyNTUsMC42NSkiIHN0cm9rZS13aWR0aD0iMiIvPgogICAgPGNpcmNsZSBjeD0iMzUyIiBjeT0iMTYyIiByPSIxMyIgZmlsbD0idXJsKCNnZzMpIiBmaWx0ZXI9InVybCgjZ2dsMykiLz4KICAgIDx0ZXh0IHg9IjM1MiIgeT0iMTY3IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjkiIGZpbGw9IndoaXRlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC13ZWlnaHQ9ImJvbGQiPkE8L3RleHQ+CiAgPC9nPgogIDx0ZXh0IHg9IjI1MCIgeT0iMjcwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjExIiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LDAuNDUpIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgbGV0dGVyLXNwYWNpbmc9IjUiPkRJR0lUQUwgRkFTSElPTjwvdGV4dD4KPC9zdmc+" alt="Gallery 3"><h3>Digital Fashion</h3><p>Premium visuals engineered for viral culture.</p></div>
+    </div>
+  </section>
+
+  <section class="about" id="services">
+    <div class="about-box">
+      <h2 class="section-title" style="text-align:left; font-size:2.8rem;">Our Services</h2>
+      <ul class="features">
+        <li>Custom luxury sneaker design</li>
+        <li>Exclusive brand collaborations</li>
+        <li>Premium online footwear drops</li>
+        <li>Global shipping & secure ordering</li>
+        <li>Social-media campaign visuals</li>
+      </ul>
+    </div>
+    <div class="about-box">
+      <h3 style="font-size:2rem; margin-bottom:20px;">Customer Experience</h3>
+      <p style="color:var(--muted); line-height:1.9;">From curated collections to seamless digital shopping, Allegiance delivers a complete luxury ecosystem for fashion-forward customers worldwide.</p>
+    </div>
+  </section>
+
+  <section class="collection" id="team">
+    <h2 class="section-title">About <span class="gradient-text">Us</span></h2>
+    <p class="section-sub">Allegiance was founded to revolutionize footwear by blending culture, innovation, and elite craftsmanship into every step.</p>
+    <div class="stats">
+      <div class="stat-card"><h2>2026</h2><p>Founded with vision</p></div>
+      <div class="stat-card"><h2>50+</h2><p>Creative designers</p></div>
+      <div class="stat-card"><h2>Worldwide</h2><p>Global fashion reach</p></div>
+    </div>
+  </section>
+
+  <section class="about" id="contact-page">
+    <div class="about-box">
+      <h2 class="section-title" style="text-align:left; font-size:2.8rem;">Contact Allegiance</h2>
+      <p style="color:var(--muted); margin-bottom:25px;">Connect with our team for collaborations, orders, or premium business inquiries.</p>
+      <form>
+        <input type="text" placeholder="Your Name" style="width:100%;padding:15px;margin-bottom:15px;border:none;border-radius:12px;background:rgba(255,255,255,0.08);color:white;">
+        <input type="email" placeholder="Your Email" style="width:100%;padding:15px;margin-bottom:15px;border:none;border-radius:12px;background:rgba(255,255,255,0.08);color:white;">
+        <textarea placeholder="Your Message" rows="5" style="width:100%;padding:15px;border:none;border-radius:12px;background:rgba(255,255,255,0.08);color:white;"></textarea>
+        <button class="btn primary" style="margin-top:20px;">Send Message</button>
+      </form>
+    </div>
+    <div class="about-box">
+      <h3 style="font-size:2rem; margin-bottom:20px;">Headquarters</h3>
+      <p style="color:var(--muted); line-height:1.9;">Karachi, Pakistan<br>Global Digital Commerce Division<br>Email: contact@allegiancewear.com<br>Instagram: @allegianceofficial</p>
+    </div>
+  </section>
+
+  <footer id="contact">
+
+  <script>
+    gsap.registerPlugin(ScrollTrigger);
+
+    gsap.from('.hero-text h1', {
+      y: 80,
+      opacity: 0,
+      duration: 1.2,
+      ease: 'power4.out'
+    });
+
+    gsap.from('.hero-text p, .btn-group', {
+      y: 40,
+      opacity: 0,
+      duration: 1,
+      delay: 0.4,
+      stagger: 0.2
+    });
+
+    gsap.from('.main-shoe', {
+      scale: 0.7,
+      opacity: 0,
+      duration: 1.4,
+      ease: 'elastic.out(1,0.75)'
+    });
+
+    gsap.utils.toArray('.product-card, .stat-card, .about-box').forEach(card => {
+      gsap.from(card, {
+        scrollTrigger: {
+          trigger: card,
+          start: 'top 85%'
+        },
+        y: 60,
+        opacity: 0,
+        duration: 1,
+        ease: 'power3.out'
+      });
+    });
+
+    $(window).on('scroll', function() {
+      if ($(this).scrollTop() > 50) {
+        $('header').css('padding', '14px 7%');
+      } else {
+        $('header').css('padding', '20px 7%');
+      }
+    });
+
+    $('nav a').on('click', function(e) {
+      e.preventDefault();
+      const target = $(this).attr('href');
+      $('html, body').animate({
+        scrollTop: $(target).offset().top - 70
+      }, 800);
+    });
+
+    $('.mini-btn').hover(
+      function() { $(this).text('Add to Cart'); },
+      function() { $(this).text('Buy Now'); }
+    );
+  </script>
+</body>
+</html>
